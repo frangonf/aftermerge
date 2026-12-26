@@ -2,6 +2,7 @@
   "name": "aftermerge",
   "description": "A playable history of software regressions",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
