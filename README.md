@@ -17,6 +17,7 @@ Two parcels should leave the queue. The client sends a cancellation request, the
 - [Install](#install)
 - [Quickstart](#quickstart)
 - [Documentation](#documentation)
+- [Feedback](#feedback)
 - [License](#license)
 
 ## Prerequisites
@@ -54,6 +55,10 @@ For a different starting point, open [Patch Arcade](http://127.0.0.1:5179/arcade
 | Build an offline copy, serve the games or run tests | [How-to guides](docs/how-to.md) |
 | Look up controls, saved progress, CVEs and patches | [Reference](docs/reference.md) |
 | Understand why the IDs disappear and what the puzzles model | [Explanation](docs/explanation.md) |
+
+## Feedback
+
+[Open an issue](https://github.com/frangonf/aftermerge/issues) for bugs or suggestions. Pull requests are disabled. [CI](.github/workflows/ci.yml) runs only on pushes to `main` in this repository.
 
 ## License
 

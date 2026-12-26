@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Audit workflows, build and test
+    if: github.repository == 'frangonf/aftermerge'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read # Check out the workflow, tool lockfile and game source.
+    env:
+      MISE_AUTO_INSTALL: "false"
+    steps:
+      - name: Check out Aftermerge
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.18
+          install: false
+          cache: false
+
+      - name: Install locked tools
+        run: mise install --locked
+
+      - name: Lint workflows and shell scripts
+        run: mise run actions:lint
+
+      - name: Audit workflows
+        env:
+          ZIZMOR_GITHUB_TOKEN: ${{ github.token }}
+        run: mise run actions:audit
+
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Type-check and build all editions
+        run: npm run build
+
+      - name: Test the built games in Chromium
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm run test:e2e -- --workers=1

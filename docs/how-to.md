@@ -65,6 +65,19 @@ npm run build
 npm run test:e2e -- test/arcade.spec.ts --workers=1
 ```
 
+## Check GitHub Actions locally
+
+Use [mise](https://mise.jdx.dev/) to run the same workflow checks as CI. Review `mise.toml` before trusting it.
+
+```sh
+mise trust
+mise install --locked
+mise run actions:lint
+mise run actions:audit
+```
+
+The lint task runs actionlint with ShellCheck. The audit task runs zizmor in pedantic mode with ignores disabled. For online checks, run `ZIZMOR_GITHUB_TOKEN="$(gh auth token)" mise run actions:audit` from an authenticated GitHub CLI session.
+
 ## Recover from a port conflict
 
 If the development command reports that port 5179 is in use, choose a free port, for example `npm run dev -- --host 127.0.0.1 --port 5180 --strictPort`. Use the URL printed by the server with the same [game paths](reference.md#game-paths).
