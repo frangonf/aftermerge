@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Night Shift — Aftermerge</title>
+    <meta name="theme-color" content="#14142b" />
+    <link rel="icon" href="../mark.svg" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="city"
+        aria-label="Three-dimensional courier route through a neon container port"
+      ></canvas>
+      <div class="shade"></div>
+      <header>
+        <a class="brand" href="../" aria-label="Back to Aftermerge"
+          ><span class="stripes"></span>AFTERMERGE</a
+        >
+        <div class="controls">
+          <button id="cam" title="Switch camera (C)" aria-label="Switch camera">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 7h4l2-3h6l2 3h4v13H3Z" />
+              <circle cx="12" cy="13" r="4" /></svg
+            ><span>Street</span><kbd>C</kbd>
+          </button>
+          <button id="help" title="Instructions" aria-label="Instructions">?</button>
+          <button id="menu" title="Pause (Esc)" aria-label="Pause menu">
+            <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></svg>
+          </button>
+        </div>
+      </header>
+      <div class="mission">
+        <span class="kicker">CASE 01 &nbsp; / &nbsp; PORT DISTRICT</span>
+        <h1>Night <span>Shift</span></h1>
+        <div class="under"></div>
+      </div>
+      <div class="telemetry" aria-label="Cancellation manifest">
+        <span>ORDER</span><strong id="order">—</strong><span class="flow">→</span> <span>TRUCK</span
+        ><strong id="payload">—</strong>
+      </div>
+      <section id="story" aria-live="polite"></section>
+      <section id="drive" hidden>
+        <div id="toast" role="status"></div>
+        <button data-skip>Skip drive <kbd>Space</kbd></button>
+      </section>
+      <section id="depot" aria-label="Server queue" hidden></section>
+      <div class="dashboard">
+        <div class="speed"><b id="speed">000</b> KM/H</div>
+        <div class="meter"><div></div></div>
+        <div class="route">
+          <i></i><i></i><i></i>
+          <div id="pointer"></div>
+        </div>
+        <div class="stops"><span>CLIENT</span><span>RELAY</span><span>SERVER</span></div>
+      </div>
+      <dialog aria-labelledby="modal-heading"></dialog>
+      <noscript>Enable JavaScript to play Night Shift.</noscript>
+    </main>
+    <script type="module" src="./game.ts"></script>
+  </body>
+</html>
