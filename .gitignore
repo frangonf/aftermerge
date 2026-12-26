@@ -1,0 +1,17 @@
+# Local credentials and package manager settings
+.env*
+.npmrc
+.netrc
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Dependencies and generated files
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+*.log
+.DS_Store

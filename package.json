@@ -1,0 +1,29 @@
+{
+  "name": "aftermerge",
+  "description": "A playable history of software regressions",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node offline.mjs && npm run build:night && npm run build:arcade",
+    "build:arcade": "vite build --config arcade/vite.config.mjs",
+    "build:night": "vite build --config night/vite.config.mjs",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^6.0.0",
+    "@playwright/test": "^1.66.1",
+    "@types/three": "^0.188.0",
+    "lucide": "^1.96.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
